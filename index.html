@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для самой лучшей мамы ❤️</title>
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Библиотеки -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --bg-color: #FFF8F0;
+            --accent-color: #D96C7B;
+            --text-color: #3A2E2E;
+            --soft-pink: #F8E1E7;
+            --font-header: 'Cormorant Infant', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Hero Экран --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle, #fffaf5 0%, #fff8f0 100%);
+        }
+
+        .hero h1 {
+            font-family: var(--font-header);
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .heart-animation {
+            font-size: 50px;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 20px;
+            cursor: default;
+        }
+
+        .btn-open {
+            padding: 16px 35px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 108, 123, 0.3);
+            margin-top: 20px;
+        }
+
+        .btn-open:hover { transform: scale(1.05); background-color: #c45a68; }
+
+        /* --- Секция: Письмо --- */
+        .section-letter {
+            max-width: 700px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .section-letter h2 {
+            font-family: var(--font-header);
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Секция: Галерея (Исправленная) --- */
+        .gallery-container {
+            padding: 80px 0;
+            background-color: var(--soft-pink);
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-family: var(--font-header);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .swiper {
+            width: 100%;
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        /* Карточка как Полароид */
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 300px !important; /* Фиксированная ширина */
+            height: 420px !important; /* Фиксированная высота */
+            background: white;
+            padding: 12px 12px 50px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Это не дает картинке сплющиваться */
+            border-radius: 2px;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: var(--font-header);
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Увеличение фото при клике */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border: 5px solid white;
+            border-radius: 5px;
+        }
+
+        /* --- Список Любви --- */
+        .reasons {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .reason-card span { font-size: 1.5rem; }
+
+        /* --- Финальный Сюрприз --- */
+        .surprise-box {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        #big-heart {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+        }
+
+        #big-heart:hover { transform: scale(1.2); }
+        #big-heart:active { transform: scale(0.9); }
+
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            font-family: var(--font-header);
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            animation: fadeIn 1s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 480px) {
+            .section-letter { margin: 40px 15px; padding: 25px; }
+            .swiper-slide { width: 260px !important; height: 360px !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Экран 1: Приветствие -->
+    <section class="hero">
+        <div class="heart-animation">❤️</div>
+        <h1>Мамочка, с праздником!</h1>
+        <p>Ты самый дорогой человек в моей жизни</p>
+        <a href="#letter" class="btn-open">Открыть открытку</a>
+    </section>
+
+    <!-- Экран 2: Текст -->
+    <section class="section-letter" id="letter" data-aos="fade-up">
+        <h2>Я хотел сказать тебе так много..</h2>
+        <p>
+            Спасибо за твою бесконечную поддержку, за самые вкусные завтраки и за то, что ты всегда рядом, когда это нужно. 
+            Ты - моё вдохновение и самый главный человек. 
+            Пусть этот маленький сайт напомнит тебе о том, как сильно я тебя люблю!
+            <br><br>
+            Пусть каждый твой день будет наполнен радостью, а в сердце всегда цветет весна!
+        </p>
+    </section>
+
+    <!-- Экран 3: Галерея -->
+    <section class="gallery-container">
+        <h2 class="gallery-title">Галерея впечатлений</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                
+                <!-- ФОТО 1 -->
+                <div class="swiper-slide">
+                    <img src="5208759968511762622.jpg" alt="Фото">
+                </div>
+
+                <!-- ФОТО 2 -->
+                <div class="swiper-slide">
+                    <img src="5208759968511762623.jpg" alt="Фото">
+                </div>
+
+                <!-- ФОТО 3 -->
+                <div class="swiper-slide">
+                    <img src="mamaone.jpg" alt="Фото">
+                </div>
+
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <p style="text-align: center; font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">(нажми на фото, чтобы увеличить)</p>
+    </section>
+
+    <!-- Экран 4: Почему люблю -->
+    <section class="reasons">
+        <h2 style="text-align: center; font-family: var(--font-header); font-size: 2.2rem; margin-bottom: 30px;">За что я тебя люблю</h2>
+        
+        <div class="reason-card" data-aos="fade-left">
+            <span>✨</span>
+            <p>За твой неземной оптимизм в любой ситуации.</p>
+        </div>
+        
+        <div class="reason-card" data-aos="fade-left" data-aos-delay="100">
+            <span>🌸</span>
+            <p>За то, что понимаешь меня без слов.</p>
+        </div>
+
+        <div class="reason-card" data-aos="fade-left" data-aos-delay="200">
+            <span>☀️</span>
+            <p>За твою доброту, которой хватает на всех нас.</p>
+        </div>
+
+        <div class="reason-card" data-aos="fade-left" data-aos-delay="300">
+            <span>🍰</span>
+            <p>За уют дома, который умеешь создавать только ты.</p>
+        </div>
+    </section>
+
+    <!-- Экран 5: Сюрприз -->
+    <section class="surprise-box">
+        <p style="margin-bottom: 20px;">Нажми на сердце внизу</p>
+        <div id="big-heart">❤️</div>
+        <div id="secret-message" class="hidden-message">
+            Я всегда буду рядом! <br>
+            <span style="font-size: 1.2rem; color: #3A2E2E;">Твой любящий сын Вадим</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>Сделано с любовью для мамы ❤️ 2026</p>
+    </footer>
+
+    <!-- Полноэкранный просмотр -->
+    <div class="lightbox" id="lightbox"></div>
+
+    <!-- Скрипты -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Анимация появления
+        AOS.init({ duration: 1000, once: true });
+
+        // Настройка галереи (Эффект Coverflow)
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            coverflowEffect: {
+                rotate: 5,
+                stretch: 0,
+                depth: 100,
+                modifier: 2,
+                slideShadows: true,
+            },
+            pagination: { el: ".swiper-pagination" },
+        });
+
+        // Функция увеличения фото
+        const lightbox = document.getElementById('lightbox');
+        document.querySelectorAll('.swiper-slide img').forEach(img => {
+            img.onclick = () => {
+                lightbox.innerHTML = `<img src="${img.src}">`;
+                lightbox.style.display = 'flex';
+            };
+        });
+
+        lightbox.onclick = () => { lightbox.style.display = 'none'; };
+
+        // Сюрприз с конфетти
+        const heart = document.getElementById('big-heart');
+        const message = document.getElementById('secret-message');
+
+        heart.onclick = () => {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.7 },
+                colors: ['#D96C7B', '#F8E1E7', '#FFF8F0']
+            });
+            message.style.display = 'block';
+            heart.style.animation = 'none'; // Остановить пульсацию
+        };
+
+        // Плавный скролл до письма
+        document.querySelector('.btn-open').onclick = (e) => {
+            e.preventDefault();
+            document.querySelector('#letter').scrollIntoView({ behavior: 'smooth' });
+        };
+    </script>
+</body>
+</html>
